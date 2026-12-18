@@ -1,195 +1,328 @@
-# Ashkan Cinema — Phase 1
+# 🎬 Ashkan Cinema
 
-اپلیکیشن موبایل سینمایی با React Native، Expo و TypeScript.
+### Discover Cinema. Explore Stories. Find Your Next Favorite Movie.
 
-## پیش‌نیازها
-- Node.js نسخه 22.13 یا بالاتر
+**Ashkan Cinema** is a modern cross-platform mobile application designed to make discovering and exploring movies more engaging.
+
+Built with **React Native, Expo, TypeScript, Node.js, and Express**, the project combines a cinematic user experience with a scalable application architecture, external movie data integration, and personalized discovery features.
+
+The application focuses on movie discovery, detailed film information, watchlist management, and an elegant user experience inspired by premium streaming platforms.
+
+---
+
+## ✨ Key Features
+
+### 🎥 Movie Discovery
+- Browse trending movies and popular titles.
+- Explore currently playing movies.
+- Discover top-rated movies.
+- Dynamic cinematic home screen.
+- Featured movie sections with immersive artwork.
+
+### 🔎 Advanced Movie Search
+- Search movies by title.
+- Explore movie information and metadata.
+- Online movie search powered by TMDB.
+- Browse local movie catalog entries.
+
+### 🎞️ Rich Movie Details
+- Movie descriptions and release dates.
+- Ratings and vote counts.
+- Genres, production countries, and languages.
+- Directors, cast members, and production crew.
+- Production companies.
+- Official trailer links when available.
+
+### ⭐ Personalized Experience
+- Genre-based preferences.
+- Personalized movie recommendations.
+- Watchlist management.
+- Watch history and playback progress.
+
+### ▶️ Video Player
+- Custom video playback interface.
+- Playback speed controls.
+- Seek forward and backward.
+- Mute controls.
+- Playback progress tracking.
+- Fullscreen support.
+
+### 🔐 Backend & Security
+- Node.js and Express REST API.
+- JWT-based authentication.
+- Password hashing with bcrypt.
+- Role-based administrative access.
+- Request validation with Zod.
+- Rate limiting and security headers.
+
+---
+
+## 🛠️ Technology Stack
+
+| Area | Technologies |
+|---|---|
+| Mobile Application | React Native, Expo |
+| Programming Language | TypeScript, JavaScript |
+| Navigation | React Navigation |
+| State Management | Zustand |
+| Local Persistence | AsyncStorage |
+| Secure Storage | Expo SecureStore |
+| Video Playback | Expo Video |
+| Backend | Node.js, Express.js |
+| Authentication | JWT, bcrypt |
+| Validation | Zod |
+| Movie Data | TMDB API |
+| Database | LowDB (JSON-based development storage) |
+
+---
+
+## 🏗️ Architecture Overview
+
+The application follows a client-server architecture.
+
+```text
+Ashkan Cinema
+│
+├── Mobile Application
+│   ├── Screens
+│   ├── Components
+│   ├── Navigation
+│   ├── State Management
+│   ├── Local Persistence
+│   └── API Services
+│
+├── Backend API
+│   ├── REST Endpoints
+│   ├── Authentication
+│   ├── Authorization
+│   ├── Request Validation
+│   └── Data Persistence
+│
+└── External Services
+    └── TMDB API
+        ├── Movie Search
+        ├── Trending Movies
+        ├── Movie Metadata
+        ├── Cast & Crew
+        └── Movie Artwork
+```
+
+The backend acts as a secure proxy for TMDB requests, keeping API credentials outside the mobile application.
+
+---
+
+## 🎨 UI / UX Design
+
+Ashkan Cinema uses a premium cinematic visual identity.
+
+- Dark interface with elegant gold accents.
+- Consistent visual hierarchy.
+- Immersive movie artwork.
+- Reusable UI components.
+- Responsive layouts for mobile devices.
+- Clear loading, empty, and error states.
+
+The design aims to balance visual quality, usability, and maintainable frontend architecture.
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 22.13 or later
 - npm
-- Expo Go روی موبایل یا Android Studio برای شبیه‌ساز Android
+- Expo-compatible development environment
+- Android Studio or an Android emulator
+- TMDB API Read Access Token (for online movie data)
 
-## نصب و اجرا
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_GITHUB_USERNAME/ashkan-cinema.git
+
+cd ashkan-cinema
+```
+
+### 2. Install dependencies
+
 ```bash
 npm install
-npx expo install --fix
-npx expo-doctor
-npx expo start --clear
-```
-برای اجرای Android:
-```bash
-npx expo start --android
-```
-برای iOS (روی macOS):
-```bash
-npx expo start --ios
 ```
 
-## امکانات نسخه اول
-- داشبورد سینمایی با بنر ویژه
-- فهرست فیلم‌های نمونه و پوسترها
-- جستجوی محلی عنوان و ژانر
-- صفحه جزئیات فیلم
-- لیست تماشا با Zustand
-- پروفایل اولیه
-- رابط فارسی با تم تاریک و رنگ طلایی
+### 3. Configure the backend
 
-## ساختار پروژه
-`src/components` کامپوننت‌ها | `src/data` داده نمونه | `src/screens` صفحات | `src/store` وضعیت برنامه | `src/theme` توکن‌های طراحی | `src/types` مدل‌ها
-
-## محدودیت‌های این مرحله
-پخش واقعی، حساب کاربری، API و دیتابیس هنوز پیاده‌سازی نشده‌اند. تصاویر نمونه از TMDB بارگیری می‌شوند؛ برای انتشار تجاری باید شرایط و مجوز تصاویر بررسی شود.
-
-
-## به‌روزرسانی سازگاری Expo Go
-این نسخه برای Expo SDK 57 تنظیم شده است. پس از استخراج ZIP، در پوشه پروژه اجرا کنید:
 ```bash
+cd server
 npm install
+```
+
+Create a `.env` file based on `.env.example`.
+
+Configure the required environment variables:
+
+```env
+PORT=4000
+HOST=0.0.0.0
+
+JWT_SECRET=YOUR_LONG_RANDOM_SECRET
+
+TMDB_READ_ACCESS_TOKEN=YOUR_TMDB_ACCESS_TOKEN
+```
+
+Keep all credentials private. Never commit `.env` files.
+
+### 4. Start the backend
+
+```bash
+npm run dev
+```
+
+The API health endpoint is available at:
+
+```text
+http://localhost:4000/api/health
+```
+
+### 5. Configure the mobile API URL
+
+Update:
+
+```text
+src/config/api.ts
+```
+
+Set the API URL to an address reachable from your Android emulator.
+
+For example:
+
+```typescript
+export const API_BASE_URL =
+  'http://YOUR_PC_LAN_IP:4000/api';
+```
+
+Do not use `localhost` from an Android emulator to access a backend running on your Windows computer.
+
+### 6. Start the mobile application
+
+From the project root:
+
+```bash
 npx expo install --fix
-npx expo-doctor
+
 npx expo start --clear
 ```
 
+For Android:
 
-## پایداری تصاویر
-اگر میزبان تصاویر خارجی (TMDB) در شبکه شما در دسترس نباشد، پوسترها و بنرها اکنون به‌جای کادر خالی، با طرح گرافیکی جایگزین و عنوان فیلم نمایش داده می‌شوند. برای نمایش پوسترهای اصلی باید آدرس‌های تصویری از یک میزبان قابل‌دسترسی یا فایل‌های محلی پروژه فراهم شوند.
+```bash
+npm run android
+```
 
+---
 
-## پوسترهای محلی (مرحله تصاویر سینمایی)
-چهار تصویر هنری اختصاصی به‌صورت JPEG داخل `assets/movies` قرار گرفته‌اند و با `require()` ثابت در برنامه بسته‌بندی می‌شوند. نمایش این تصاویر به اینترنت یا دامنه TMDB وابسته نیست. این آثار، تصویرسازی‌های اختصاصی و غیررسمی هستند و پوستر رسمی فیلم‌ها محسوب نمی‌شوند.
+## 🔑 Environment Variables
 
+| Variable | Description |
+|---|---|
+| PORT | Backend server port |
+| HOST | Backend listening address |
+| JWT_SECRET | Secret used for JWT signing |
+| TMDB_READ_ACCESS_TOKEN | TMDB API credential |
+| CORS_ORIGIN | Allowed backend origins |
+| BOOTSTRAP_ADMIN_EMAIL | Optional initial administrator email |
+| BOOTSTRAP_ADMIN_PASSWORD | Optional initial administrator password |
 
-## مرحله سوم: صفحه جزئیات سینمایی
-- صفحه جزئیات با بنر محلی و پوستر
-- امتیاز، رده‌بندی سنی و برچسب ژانرها
-- فهرست بازیگران و نقش‌ها
-- اطلاعات کارگردان و عوامل تولید
-- پیشنهاد آثار مرتبط
-- افزودن/حذف از لیست تماشا
-- دکمه تریلر به‌صورت غیرفعال/اطلاع‌رسانی تا زمان اتصال منبع مجاز
+---
 
+## 🧪 Quality & Development
 
-## مرحله چهارم: جستجو و کشف فیلم
-- جستجو در عنوان، ژانر، سال و خلاصه داستان
-- فیلتر ژانر و بازه سال انتشار
-- مرتب‌سازی بر اساس امتیاز، جدیدترین، قدیمی‌ترین و الفبا
-- جستجوهای اخیر در طول اجرای برنامه
-- پاک‌سازی تاریخچه و بازنشانی فیلترها
-- حالت خالی با پیشنهاد اصلاح جستجو
+The project is developed incrementally, with an emphasis on:
 
+- Clean Code principles.
+- Separation of concerns.
+- Reusable components.
+- Type-safe application development.
+- API validation and error handling.
+- Secure handling of credentials.
+- Maintainable project structure.
 
-## مرحله پنجم: حساب نمایشی و داده‌های ماندگار
-- ذخیره دائمی علاقه‌مندی‌ها با AsyncStorage و Zustand persist
-- تاریخچه فیلم‌های بازشده و بخش ادامه تماشا در خانه
-- ثبت وضعیت تماشا شده
-- پروفایل محلی و ویرایش نام/ایمیل
-- تنظیم ترجیح زبان و اعلان‌ها به‌صورت محلی
-- توجه: ساخت حساب فعلی نمایشی و فقط روی دستگاه است؛ ورود امن، رمزنگاری/هش رمز و همگام‌سازی چنددستگاهی نیازمند بک‌اند و سرویس احراز هویت واقعی است. تنظیم زبان فعلاً ترجیح کاربر را ذخیره می‌کند و ترجمه کامل رابط در مرحله جداگانه پیاده می‌شود. ادامه تماشا فعلاً تاریخچه و وضعیت نمونه دارد، چون پلیر واقعی هنوز وجود ندارد.
+TypeScript check:
 
+```bash
+npx tsc --noEmit
+```
 
-## مرحله ششم: پلیر آزمایشی
-- پلیر مبتنی بر `expo-video` با کنترل پخش/توقف، پرش ۱۰ ثانیه‌ای، بی‌صدا و سرعت پخش
-- نمایش زمان فعلی و مدت ویدئو
-- ذخیره موقعیت و درصد پیشرفت در تاریخچه محلی
-- پشتیبانی از تمام‌صفحه و Picture-in-Picture از طریق VideoView
-- نصب وابستگی سازگار با SDK پروژه: `npx expo install expo-video`
-- کلیپ فعلی صرفاً نمونه عمومی برای تست پلیر است و فیلم واقعی نیست. برای انتشار باید استریم و زیرنویس مجاز هر عنوان پیکربندی شود.
+Backend syntax check:
 
+```bash
+node --check server/src/index.js
+```
 
-## مرحله هفتم: کاتالوگ فیلم و سریال
-- تب اختصاصی سریال‌ها و صفحه جزئیات سریال
-- مدل داده فصل و قسمت با اطلاعات مدت و خلاصه
-- انتخاب فصل و مرور قسمت‌ها
-- مدل منابع استریم هر قسمت با کیفیت‌های 480p/720p/1080p و MP4/HLS
-- مدل زیرنویس فارسی و انگلیسی (VTT/SRT) و نمایش متادیتای ترک‌ها
-- پلیر اکنون می‌تواند URL منبع و کیفیت ثبت‌شده برای قسمت را دریافت کند؛ در نبود منبع، کلیپ نمونه قبلی را نشان می‌دهد.
-- داده‌های فعلی سریال‌ها نمونه‌اند و URL استریم/زیرنویس ندارند. برای پخش واقعی، فقط منابع مجاز خودتان را در `src/data/series.ts` وارد کنید.
-- وابستگی `expo-video` در `package.json` درج شده؛ برای تطبیق دقیق نسخه با SDK اجرا کنید: `npx expo install expo-video`.
+These commands are provided as development checks; full automated test coverage and production readiness remain ongoing work.
 
+---
 
-## مرحله دهم: احراز هویت سروری و API
-- بک‌اند مستقل Express در پوشه `server`
-- ثبت‌نام و ورود واقعی با ایمیل و رمز عبور
-- هش رمز عبور با bcrypt و صدور JWT
-- بازیابی نشست با SecureStore در اپلیکیشن
-- ویرایش نام پروفایل از طریق API
-- نقش‌های user/editor/admin و مسیرهای مدیریت کاربران با کنترل دسترسی سمت سرور
-- محدودسازی درخواست‌های ورود/ثبت‌نام و اعتبارسنجی ورودی‌ها
-- دیتابیس JSON محلی فقط برای توسعه اولیه است؛ پیش از انتشار عمومی باید به PostgreSQL مهاجرت شود.
-- برای اتصال MEmu، IP رایانه را در `src/config/api.ts` قرار بده؛ جزئیات در `server/README.md`.
+## 🗺️ Roadmap
 
+- [x] Cross-platform mobile foundation.
+- [x] Movie catalog and details.
+- [x] Personalized genre preferences.
+- [x] Watchlist and viewing history.
+- [x] Backend REST API.
+- [x] JWT authentication.
+- [x] TMDB movie search integration.
+- [x] Dynamic movie discovery sections.
+- [x] Custom video player interface.
+- [ ] Expanded TV series discovery.
+- [ ] Advanced recommendation engine.
+- [ ] Automated unit and integration tests.
+- [ ] Production database migration.
+- [ ] CI/CD pipeline.
+- [ ] Production deployment and monitoring.
+- [ ] Localization and accessibility improvements.
 
-## مرحله یازدهم: نظرات و امتیازدهی
-- نمایش میانگین امتیاز و تعداد نظرات هر فیلم/سریال
-- ثبت نظر و امتیاز ۱ تا ۱۰ برای کاربران واردشده
-- یک نظر برای هر کاربر و هر اثر؛ ویرایش و حذف نظر شخصی
-- اعتبارسنجی و کنترل مالکیت در سرور
-- مسیرهای مدیریت فهرست نظرات و حذف مدیریتی
-- نظرات در دیتابیس JSON سرور ذخیره می‌شوند؛ برای تولید و چندنمونه‌ای باید مهاجرت PostgreSQL و کنترل‌های عملیاتی انجام شود.
+---
 
+## 🎯 Project Goals
 
-## مرحله دوازدهم: جامعه سینمایی
-- فهرست و جستجوی کاربران واردشده
-- دنبال‌کردن و لغو دنبال‌کردن کاربران
-- پروفایل عمومی با شمارنده دنبال‌کنندگان/دنبال‌شوندگان و فعالیت‌ها
-- خوراک فعالیت کاربران دنبال‌شده بر اساس نقدهای ثبت‌شده
-- اعلان‌های درون‌برنامه‌ای برای دنبال‌کردن، پسندیدن و پاسخ به نقد
-- مسدودسازی کاربر و ثبت گزارش تخلف
-- APIهای لایک و پاسخ نقدها
-- توجه: در این نسخه اعلان‌ها داخل برنامه و هنگام بازخوانی صفحه دریافت می‌شوند؛ Push Notification سیستم‌عامل، ابزار مدیریت گزارش‌ها در UI مدیر و رابط کامل لایک/پاسخ در کارت نقدها در مراحل بعدی تکمیل می‌شوند.
+Ashkan Cinema is an ongoing software engineering project focused on demonstrating practical skills in:
 
+- Cross-platform mobile development.
+- TypeScript and React Native architecture.
+- Backend API development.
+- Authentication and application security.
+- Third-party API integration.
+- State management and persistence.
+- Mobile UI/UX engineering.
 
-## مرحله سیزدهم: پیام‌رسان خصوصی
-- ایجاد گفتگوی یک‌به‌یک از پروفایل عمومی یا فهرست جامعه
-- فهرست گفتگوها با آخرین پیام و شمارنده خوانده‌نشده
-- ارسال پیام متنی تا ۲۰۰۰ نویسه
-- دریافت دوره‌ای پیام‌ها در زمان بازبودن گفتگو (polling)
-- رسید ارسال/خوانده‌شدن پیام
-- اعلان درون‌برنامه‌ای پیام جدید
-- کنترل مسدودسازی سمت سرور
-- این نسخه چت متنی است؛ ارسال تصویر/فایل، WebSocket بلادرنگ و Push Notification در مراحل بعدی قابل افزودن‌اند.
+The long-term goal is to evolve Ashkan Cinema into a polished and reliable cinema discovery platform.
 
+---
 
-## مرحله چهاردهم: ارتباط بلادرنگ
-- اتصال WebSocket احراز هویت‌شده با JWT
-- دریافت پیام جدید در لحظه برای گیرنده
-- دریافت رسید خوانده‌شدن پیام‌ها برای فرستنده
-- حفظ REST polling به‌عنوان fallback هنگام قطع WebSocket
-- این مرحله هنوز آپلود رسانه، پیام صوتی، گروه و Push Notification سیستم‌عامل را اضافه نمی‌کند.
+## ⚠️ Important Notes
 
+- TMDB provides movie metadata and artwork, not movie streaming rights.
+- The video player can use sample or separately licensed video sources.
+- The current backend uses JSON-based development storage and requires a production database migration before high-concurrency deployment.
+- TMDB attribution and API usage requirements must be respected.
 
-## Phase 15 — Cinema-first navigation and personalized discovery
+---
 
-- Replaced social/community and private-message destinations in the main navigation with a dedicated **For You** discovery tab.
-- Added persistent genre preferences using AsyncStorage and Zustand.
-- Added a local recommendation ranking based on selected genres, catalog rating, release year, and watch history.
-- Fully watched titles are deprioritized from the recommendation feed; watchlisted titles receive a small diversity penalty.
-- Kept movie, series, watchlist, playback, and catalog-management flows as the core product.
-- Social/community and messaging screens are no longer reachable from the main navigation. Their legacy source files are retained for safe removal/migration in a later cleanup.
+## 🙌 Author
 
-The recommendation engine is currently local and catalog-based; it does not claim to use an online AI model or external movie database.
+**Ashkan**
 
+Software Developer | React Native | TypeScript | JavaScript | Node.js
 
-## Phase 16 — Cinema people and production-aware search
+GitHub: [YOUR_GITHUB_PROFILE](https://github.com/YOUR_GITHUB_USERNAME)
 
-- Expanded movie search beyond title and synopsis to include director, cast names, character roles, crew credits, production country, original language, age rating, and tags.
-- Updated search copy so users know they can search by actor, director, or production credit.
-- Added contextual guidance on movie detail pages to discover other titles by searching cast and crew names.
-- Search remains grounded in the metadata already present in the local catalog; no external database or unverified credits are fabricated.
+---
 
+## 📄 License
 
-## Phase 17 — Extended film credits, production and awards
+Choose and add an appropriate open-source license before publishing this repository for public reuse.
 
-- Expanded the structured movie metadata model with release date, runtime in minutes, writers, production companies, and award records.
-- Added dedicated sections to movie details for writers, production companies, and award nominations/wins.
-- Award records distinguish wins from nominations and show the award event and category.
-- Populated the existing four sample titles with curated metadata. This remains a small local sample catalog, not a live or exhaustive film database; verify/update records before production use.
+---
 
-
-## Phase 18 — Live movie discovery with TMDB
-
-- Added a backend-only TMDB integration. Credentials remain in `server/.env` and are not embedded in the mobile app.
-- Added rate-limited API proxy endpoints for movie search and full movie details.
-- Search now displays online movie matches alongside the locally curated catalog.
-- Remote movie details include available synopsis, artwork, release date, runtime, rating, genres, director, cast, selected crew, production companies and an official YouTube trailer link.
-- Added graceful handling for missing credentials and provider/network errors. Local catalog browsing continues to work without TMDB.
-- This feature retrieves metadata and artwork only; it does not provide film streams.
-"# ashkan-cinema" 
+**Built with passion for cinema and software engineering.** 🎬
