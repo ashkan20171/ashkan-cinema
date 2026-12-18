@@ -1,0 +1,24 @@
+import React,{useCallback,useEffect,useState} from 'react';
+import {ActivityIndicator,Alert,Pressable,ScrollView,StyleSheet,Text,TextInput,View} from 'react-native';
+import {colors} from '../theme/colors';
+import {useUser} from '../store/user';
+import {messagesApi,type Conversation} from '../services/messagesApi';
+export function MessagesScreen({navigation}:any){
+ const token=useUser(s=>s.token),user=useUser(s=>s.user);
+ const [items,setItems]=useState<Conversation[]>([]),[query,setQuery]=useState(''),[loading,setLoading]=useState(true),[unread,setUnread]=useState(0);
+ const load=useCallback(async(showLoader=false)=>{if(!token)return;if(showLoader)setLoading(true);try{const result=await messagesApi.list(token);setItems(result.conversations);setUnread(result.totalUnread);}catch(error){if(showLoader)Alert.alert('خطا',error instanceof Error?error.message:'گفتگوها دریافت نشدند.');}finally{setLoading(false);}},[token]);
+ useEffect(()=>{load(true);const timer=setInterval(()=>load(false),7000);return()=>clearInterval(timer);},[load]);
+ const filtered=items.filter(item=>item.participant.name.toLowerCase().includes(query.trim().toLowerCase()));
+ if(!user)return <View style={s.center}><Text style={s.muted}>برای استفاده از پیام‌رسان ابتدا وارد حساب کاربری شو.</Text></View>;
+ return <View style={s.root}>
+  <View style={s.header}><View><Text style={s.eyebrow}>ASHKAN MESSENGER</Text><Text style={s.title}>پیام‌ها</Text></View><View style={s.badge}><Text style={s.badgeText}>{unread} خوانده‌نشده</Text></View></View>
+  <TextInput value={query} onChangeText={setQuery} placeholder="جستجو در گفتگوها..." placeholderTextColor={colors.muted} style={s.search}/>
+  {loading?<ActivityIndicator color={colors.accent} style={{marginTop:35}}/>:<ScrollView contentContainerStyle={{paddingBottom:30}}>
+   {filtered.length===0?<View style={s.empty}><Text style={s.emptyIcon}>✉</Text><Text style={s.emptyTitle}>هنوز گفتگویی نداری</Text><Text style={s.muted}>از بخش جامعه، یک کاربر را انتخاب کن و گفتگو را شروع کن.</Text><Pressable onPress={()=>navigation.navigate('MainTabs',{screen:'Community'})} style={s.action}><Text style={s.actionText}>رفتن به جامعه سینمایی</Text></Pressable></View>:filtered.map(item=><Pressable key={item.id} onPress={()=>navigation.navigate('Chat',{conversationId:item.id,title:item.participant.name})} style={s.row}>
+    <View style={s.avatar}><Text style={s.avatarText}>{item.participant.name.slice(0,1)}</Text></View><View style={s.info}><View style={s.nameRow}><Text style={s.name}>{item.participant.name}</Text><Text style={s.time}>{new Date(item.updatedAt).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</Text></View><Text numberOfLines={1} style={s.preview}>{item.lastMessage?(item.lastMessage.senderId===user.id?'شما: ':'')+item.lastMessage.body:'گفتگو را آغاز کنید'}</Text></View>
+    {item.unread>0&&<View style={s.unread}><Text style={s.unreadText}>{item.unread}</Text></View>}
+   </Pressable>)}
+  </ScrollView>}
+ </View>;
+}
+const s=StyleSheet.create({root:{flex:1,backgroundColor:colors.background,padding:18},center:{flex:1,backgroundColor:colors.background,alignItems:'center',justifyContent:'center',padding:25},header:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginTop:7,marginBottom:20},eyebrow:{color:colors.accent,fontSize:9,fontWeight:'900',letterSpacing:1},title:{color:colors.text,fontSize:24,fontWeight:'900',marginTop:5},badge:{backgroundColor:colors.accentSoft,paddingHorizontal:10,paddingVertical:7,borderRadius:9},badgeText:{color:colors.accent,fontSize:10,fontWeight:'800'},search:{backgroundColor:colors.surface,borderWidth:1,borderColor:colors.border,borderRadius:12,padding:13,color:colors.text,textAlign:'right',marginBottom:15,fontSize:12},row:{flexDirection:'row',alignItems:'center',padding:12,backgroundColor:colors.surface,borderWidth:1,borderColor:colors.border,borderRadius:13,marginBottom:9,gap:11},avatar:{width:48,height:48,borderRadius:17,backgroundColor:colors.accentSoft,alignItems:'center',justifyContent:'center'},avatarText:{color:colors.accent,fontSize:19,fontWeight:'900'},info:{flex:1},nameRow:{flexDirection:'row',justifyContent:'space-between',alignItems:'center'},name:{color:colors.text,fontSize:12,fontWeight:'900'},time:{color:colors.muted,fontSize:9},preview:{color:colors.muted,fontSize:10,marginTop:7},unread:{minWidth:21,height:21,borderRadius:11,backgroundColor:colors.accent,alignItems:'center',justifyContent:'center',paddingHorizontal:5},unreadText:{color:'#17120A',fontSize:9,fontWeight:'900'},empty:{alignItems:'center',paddingTop:75},emptyIcon:{color:colors.accent,fontSize:42},emptyTitle:{color:colors.text,fontSize:16,fontWeight:'900',marginTop:15,marginBottom:8},muted:{color:colors.muted,fontSize:11,textAlign:'center',lineHeight:20},action:{marginTop:18,backgroundColor:colors.accent,paddingHorizontal:16,paddingVertical:11,borderRadius:9},actionText:{color:'#17120A',fontSize:11,fontWeight:'900'}});

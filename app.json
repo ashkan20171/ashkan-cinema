@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Ashkan Cinema",
+    "slug": "ashkan-cinema",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "edgeToEdgeEnabled": true
+    }
+  }
+}
